@@ -1,0 +1,4 @@
+go test fuzz v1
+[]byte("0,\"\r\n\r")
+uint16(0)
+int8(61)
