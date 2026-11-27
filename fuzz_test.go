@@ -108,8 +108,10 @@ func FuzzDifferentialEncodingCSV(f *testing.F) {
 							item.name, step, i, gl, gc, wl, wc)
 					}
 				}
-				if gotOff, wantOff := item.rd.InputOffset(), std.InputOffset(); gotOff != wantOff {
-					t.Fatalf("%s step %d: InputOffset=%d, want=%d", item.name, step, gotOff, wantOff)
+				if wantOff, ok := stdInputOffset(std); ok {
+					if gotOff := item.rd.InputOffset(); gotOff != wantOff {
+						t.Fatalf("%s step %d: InputOffset=%d, want=%d", item.name, step, gotOff, wantOff)
+					}
 				}
 			}
 

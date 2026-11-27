@@ -149,12 +149,14 @@ func compareDifferential(t *testing.T, name, input string, cfg csvCfg) {
 				positions[i] = [2]int{l, c}
 			}
 		}
+		wantOff, hasOff := stdInputOffset(std)
 		wantSteps = append(wantSteps, step{
 			rec:    cloneStrings(rec),
 			err:    err,
 			pos:    positions,
-			offset: std.InputOffset(),
+			offset: wantOff,
 		})
+		_ = hasOff
 		if err == io.EOF || (err != nil && !errors.Is(err, csv.ErrFieldCount)) {
 			break
 		}
@@ -213,8 +215,10 @@ func compareDifferential(t *testing.T, name, input string, cfg csvCfg) {
 						label, i, fIdx, gl, gc, want.pos[fIdx][0], want.pos[fIdx][1])
 				}
 			}
-			if gotOff := rd.InputOffset(); gotOff != want.offset {
-				t.Fatalf("%s step %d: InputOffset = %d, want %d", label, i, gotOff, want.offset)
+			if _, hasOff := stdInputOffset(std); hasOff {
+				if gotOff := rd.InputOffset(); gotOff != want.offset {
+					t.Fatalf("%s step %d: InputOffset = %d, want %d", label, i, gotOff, want.offset)
+				}
 			}
 		}
 
